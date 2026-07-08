@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Seasoning Soul Cart</title>
+
+<style>
+body {
+    margin: 0;
+    background: white;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+header {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    background: #f5f5f5;
+    padding: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.cart-container {
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.cart-item {
+    border: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+}
+
+button {
+    background: black;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete {
+    background: red;
+}
+
+.total {
+    font-size: 25px;
+    font-weight: bold;
+    margin-top: 30px;
+}
+
+footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Seasoning Soul Cart</h1>
+</header>
+
+
+<nav>
+<a href="index.html">HOME</a>
+<a href="cart.html">CART</a>
+</nav>
+
+
+<div class="cart-container">
+
+<h2>Your Cart</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+<br>
+
+<button onclick="clearCart()">Delete All</button>
+
+</div>
+
+
+<footer>
+<p>© Seasoning Soul 2026</p>
+</footer>
+
+
+<script>
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayCart(){
+
+let box = document.getElementById("cartItems");
+let total = 0;
+
+box.innerHTML = "";
+
+if(cart.length === 0){
+box.innerHTML="<h3>Your cart is empty</h3>";
+}
+
+cart.forEach((item,index)=>{
+
+total += item.price;
+
+box.innerHTML += `
+
+<div class="cart-item">
+
+<h3>${item.name}</h3>
+
+<p>$${item.price}</p>
+
+<button class="delete" onclick="removeItem(${index})">
+Delete
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total").innerHTML = total;
+
+}
+
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+localStorage.setItem("cart",JSON.stringify(cart));
+
+displayCart();
+
+}
+
+
+function clearCart(){
+
+cart=[];
+
+localStorage.removeItem("cart");
+
+displayCart();
+
+}
+
+
+displayCart();
+
+</script>
+
+
+</body>
+</html>
